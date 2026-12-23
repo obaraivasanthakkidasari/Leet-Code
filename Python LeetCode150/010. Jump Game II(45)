@@ -33,11 +33,9 @@ It's guaranteed that you can reach nums[n - 1].
 
 '''
 
- def jump(self, nums: List[int]) -> int:
-
-        jumps = 0
-        farthest = 0 
-        end =0
+class Solution:
+    def jump(self, nums: List[int]) -> int:
+        farthest = jumps = end =0
 
         for i in range(len(nums) - 1):
 
@@ -51,4 +49,3 @@ It's guaranteed that you can reach nums[n - 1].
 
         return jumps
         
-
