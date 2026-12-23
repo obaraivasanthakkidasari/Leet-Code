@@ -39,4 +39,6 @@ Constraints:
 
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
-        return max([max(prices[i:] or [0]) - prices[i] for i in range(len(prices))])
+        
+        return max(max(prices[i:]) - prices[i] for i in range(len(prices)))
+        
