@@ -45,16 +45,6 @@ s consists of English letters (lower-case and upper-case), ',' and '.'.
 
 class Solution:
     def convert(self, s: str, numRows: int) -> str:
-        if numRows == 1:
-            return s
-
-        rows = [""] * numRows
-        i, step = 0, 1
-
-        for c in s:
-            rows[i] += c
-            i += step
-            if i == 0 or i == numRows - 1:
-                step *= -1
-
-        return "".join(rows)
+        
+        z = iter([*range(numRows), *range(numRows - 2, 0, -1)] * len(s))
+        return ''.join(sorted(s, key=lambda _:next(z)))
