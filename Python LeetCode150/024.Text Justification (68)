@@ -64,24 +64,14 @@ words[i].length <= maxWidth
 
 class Solution:
     def fullJustify(self, words: List[str], maxWidth: int) -> List[str]:
-        res = []
-        cur = []
-        letters = 0
+        from textwrap import wrap
+        lines = wrap(" ".join(words), maxWidth, break_long_words=False, break_on_hyphens=False)
 
-        for word in words:
-            if letters + len(word) + len(cur) > maxWidth:
+        for i, s in enumerate(lines[:-1]):
+            a = s.split()
+            for j in range(maxWidth-len(s)+len(a)-1):
+                a[j % max(1, len(a)-1)] += " "
+            lines[i] = "".join(a)
 
-                for i in range(maxWidth - letters):
-                    cur[i % (len(cur) - 1 or 1)] += " "
-
-                res.append("".join(cur))
-
-                cur = []
-                letters = 0
-
-            cur.append(word)
-            letters += len(word)
-
-        res.append(" ".join(cur).ljust(maxWidth))
-
-        return res
+        return [s.ljust(maxWidth) for s in lines]
+        
